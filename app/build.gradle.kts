@@ -3,11 +3,6 @@ plugins {
     id("org.jetbrains.kotlin.android")
 }
 
-val shortcutDefaults = providers.environmentVariable("MATHAPELO_SHORTCUTS_B64").orElse("").get()
-require(shortcutDefaults.matches(Regex("[A-Za-z0-9+/=]*"))) {
-    "MATHAPELO_SHORTCUTS_B64 must contain base64 characters only"
-}
-
 android {
     namespace = "com.mathapelo.keyboard"
     compileSdk = 34
@@ -18,11 +13,7 @@ android {
         targetSdk = 34
         versionCode = 1
         versionName = "1.0"
-        buildConfigField("String", "DEFAULT_DOT_SHORTCUTS_B64", "\"$shortcutDefaults\"")
-    }
 
-    buildFeatures {
-        buildConfig = true
     }
 
     compileOptions {

@@ -20,8 +20,6 @@ jobs:
           gradle-version: 8.7
 
       - name: Build debug APK
-        env:
-          MATHAPELO_SHORTCUTS_B64: ${{ secrets.MATHAPELO_SHORTCUTS_B64 }}
         run: gradle assembleDebug
 
       - uses: actions/upload-artifact@v4

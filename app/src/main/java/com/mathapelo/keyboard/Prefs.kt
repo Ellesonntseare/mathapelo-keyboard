@@ -1,7 +1,6 @@
 package com.mathapelo.keyboard
 
 import android.content.Context
-import android.util.Base64
 import org.json.JSONArray
 
 object C {
@@ -21,34 +20,20 @@ class Prefs(context: Context) {
     private val sp = context.applicationContext
         .getSharedPreferences("mathapelo_prefs", Context.MODE_PRIVATE)
 
-    private val shortcutDefaults: Map<String, String> by lazy {
-        try {
-            val text = String(Base64.decode(BuildConfig.DEFAULT_DOT_SHORTCUTS_B64, Base64.DEFAULT), Charsets.UTF_8)
-            text.lines().mapNotNull { line ->
-                val split = line.indexOf('=')
-                if (split <= 0) null else line.substring(0, split).trim() to line.substring(split + 1)
-            }.toMap()
-        } catch (_: IllegalArgumentException) {
-            emptyMap()
-        }
-    }
-
-    private fun defaultFor(trigger: String) = shortcutDefaults[trigger] ?: ""
-
     var dotId: String
-        get() = sp.getString("dot_id", defaultFor(".id")) ?: ""
+        get() = sp.getString("dot_id", "") ?: ""
         set(v) { sp.edit().putString("dot_id", v).apply() }
 
     var dotNu: String
-        get() = sp.getString("dot_nu", defaultFor(".nu")) ?: ""
+        get() = sp.getString("dot_nu", "") ?: ""
         set(v) { sp.edit().putString("dot_nu", v).apply() }
 
     var dotEm: String
-        get() = sp.getString("dot_em", defaultFor(".em")) ?: ""
+        get() = sp.getString("dot_em", "") ?: ""
         set(v) { sp.edit().putString("dot_em", v).apply() }
 
     var dotPas: String
-        get() = sp.getString("dot_pas", defaultFor(".pas")) ?: ""
+        get() = sp.getString("dot_pas", "") ?: ""
         set(v) { sp.edit().putString("dot_pas", v).apply() }
 
     var keyHeight: Int

@@ -14,10 +14,10 @@ The **Copied** button beside Mathapelo opens a dashboard of copied text and
 picture thumbnails. Tap an item to paste it; clear the history from the
 dashboard or app settings. Picture clips up to 10 MB are kept on the device.
 
-The repository does not contain Mathapelo's private replacement values. The
-private GitHub Actions build receives them through the
-`MATHAPELO_SHORTCUTS_B64` repository secret. A local build without that secret
-still works; enter the values in the app settings after installing it.
+The four quick replacements start blank on a fresh install. Enter non-sensitive
+values in the app settings after installing it. Locally saved settings are not
+included in the APK. Avoid storing passwords or other credentials as keyboard
+shortcuts.
 
 ## Build
 
